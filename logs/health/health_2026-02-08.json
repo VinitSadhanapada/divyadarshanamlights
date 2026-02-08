@@ -1,0 +1,241 @@
+[
+  {
+    "timestamp": "2026-02-08T11:14:14.070142",
+    "overall_status": "FAIL",
+    "checks": {
+      "rtc_sync": {
+        "status": "FAIL",
+        "message": "Excessive drift: -1206241.084s (max: \u00b15.0s)",
+        "drift_seconds": -1206241.084261,
+        "rtc_available": true,
+        "recovery_action": "sync_rtc",
+        "recovery_attempted": true,
+        "recovery_success": true
+      },
+      "rtc_read": {
+        "status": "PASS",
+        "message": "Consecutive reads OK",
+        "readings": [
+          "2026-02-08T11:14:14",
+          "2026-02-08T11:14:14",
+          "2026-02-08T11:14:14"
+        ]
+      },
+      "i2c_bus": {
+        "status": "PASS",
+        "message": "I2C bus OK, DS3231 detected at 0x68"
+      },
+      "usb_dmx": {
+        "status": "FAIL",
+        "message": "No USB-DMX device found",
+        "lsusb": "Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\nBus 001 Device 002: ID 2109:3431 VIA Labs, Inc. Hub\nBus 001 Device 003: ID 03f0:564a HP, Inc HP 125 Wired Keyboard\nBus 001 Device 004: ID 03f0:584a HP, Inc HP 125 USB Optical Mouse\nBus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub\n",
+        "recovery_action": "reset_usb",
+        "recovery_attempted": true,
+        "recovery_success": false
+      },
+      "ola_daemon": {
+        "status": "PASS",
+        "message": "OLA daemon running (PID: 1408)",
+        "pid": "1408",
+        "devices": "Device 1: Dummy Device\n  port 0, OUT Dummy Port, RDM supported\nDevice 2: ArtNet [10.32.44.140]\n  port 0, IN, priority 100, RDM supported\n  port 1, IN, priority 100, RDM supported\n  port 2, IN, priorit"
+      },
+      "dmx_loopback": {
+        "status": "FAIL",
+        "message": "Loopback failed: No DMX data received on UART RX",
+        "match_percentage": 0,
+        "mismatches": [],
+        "recovery_action": "restart_ola",
+        "recovery_attempted": true,
+        "recovery_success": true
+      },
+      "timing_accuracy": {
+        "status": "PASS",
+        "message": "Timing OK: 202.4ms (drift: 2.4ms)",
+        "elapsed_ms": 202.3632526397705,
+        "drift_ms": 2.363252639770508
+      },
+      "memory_usage": {
+        "status": "PASS",
+        "message": "Memory: 29.7MB",
+        "memory_mb": 29.66796875
+      },
+      "cpu_temperature": {
+        "status": "PASS",
+        "message": "CPU temp: 36.0\u00b0C",
+        "temperature_c": 36.024
+      },
+      "disk_space": {
+        "status": "PASS",
+        "message": "Disk: 49166MB free / 59356MB total",
+        "free_mb": 49166.1796875,
+        "total_mb": 59356.38671875
+      },
+      "log_rotation": {
+        "status": "PASS",
+        "message": "Log files OK"
+      },
+      "scheduler_process": {
+        "status": "WARN",
+        "message": "Scheduler not running (may be intentional)",
+        "recovery_action": "restart_scheduler"
+      }
+    },
+    "recovery_enabled": true
+  },
+  {
+    "timestamp": "2026-02-08T11:20:24.048240",
+    "overall_status": "FAIL",
+    "checks": {
+      "rtc_sync": {
+        "status": "PASS",
+        "message": "Drift: -1.064s",
+        "drift_seconds": -1.064103,
+        "rtc_available": true
+      },
+      "rtc_read": {
+        "status": "PASS",
+        "message": "Consecutive reads OK",
+        "readings": [
+          "2026-02-08T11:20:23",
+          "2026-02-08T11:20:24",
+          "2026-02-08T11:20:24"
+        ]
+      },
+      "i2c_bus": {
+        "status": "PASS",
+        "message": "I2C bus OK, DS3231 detected at 0x68"
+      },
+      "usb_dmx": {
+        "status": "FAIL",
+        "message": "No USB-DMX device found",
+        "lsusb": "Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\nBus 001 Device 002: ID 2109:3431 VIA Labs, Inc. Hub\nBus 001 Device 003: ID 03f0:564a HP, Inc HP 125 Wired Keyboard\nBus 001 Device 004: ID 03f0:584a HP, Inc HP 125 USB Optical Mouse\nBus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub\n",
+        "recovery_action": "reset_usb",
+        "recovery_attempted": true,
+        "recovery_success": false
+      },
+      "ola_daemon": {
+        "status": "PASS",
+        "message": "OLA daemon running (PID: 1605)",
+        "pid": "1605",
+        "devices": "Device 1: Dummy Device\n  port 0, OUT Dummy Port, RDM supported\nDevice 2: ArtNet [10.32.44.140]\n  port 0, IN, priority 100, RDM supported\n  port 1, IN, priority 100, RDM supported\n  port 2, IN, priorit"
+      },
+      "dmx_loopback": {
+        "status": "FAIL",
+        "message": "Loopback failed: No DMX data received on UART RX",
+        "match_percentage": 0,
+        "mismatches": [],
+        "recovery_action": "restart_ola",
+        "recovery_attempted": true,
+        "recovery_success": true
+      },
+      "timing_accuracy": {
+        "status": "PASS",
+        "message": "Timing OK: 202.4ms (drift: 2.4ms)",
+        "elapsed_ms": 202.43048667907715,
+        "drift_ms": 2.4304866790771484
+      },
+      "memory_usage": {
+        "status": "PASS",
+        "message": "Memory: 29.6MB",
+        "memory_mb": 29.55859375
+      },
+      "cpu_temperature": {
+        "status": "PASS",
+        "message": "CPU temp: 41.4\u00b0C",
+        "temperature_c": 41.381
+      },
+      "disk_space": {
+        "status": "PASS",
+        "message": "Disk: 49078MB free / 59356MB total",
+        "free_mb": 49078.32421875,
+        "total_mb": 59356.38671875
+      },
+      "log_rotation": {
+        "status": "PASS",
+        "message": "Log files OK"
+      },
+      "scheduler_process": {
+        "status": "WARN",
+        "message": "Scheduler not running (may be intentional)",
+        "recovery_action": "restart_scheduler"
+      }
+    },
+    "recovery_enabled": true
+  },
+  {
+    "timestamp": "2026-02-08T11:20:55.865228",
+    "overall_status": "FAIL",
+    "checks": {
+      "rtc_sync": {
+        "status": "PASS",
+        "message": "Drift: -0.880s",
+        "drift_seconds": -0.879738,
+        "rtc_available": true
+      },
+      "rtc_read": {
+        "status": "PASS",
+        "message": "Consecutive reads OK",
+        "readings": [
+          "2026-02-08T11:20:55",
+          "2026-02-08T11:20:55",
+          "2026-02-08T11:20:55"
+        ]
+      },
+      "i2c_bus": {
+        "status": "PASS",
+        "message": "I2C bus OK, DS3231 detected at 0x68"
+      },
+      "usb_dmx": {
+        "status": "FAIL",
+        "message": "No USB-DMX device found",
+        "lsusb": "Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\nBus 001 Device 002: ID 2109:3431 VIA Labs, Inc. Hub\nBus 001 Device 003: ID 03f0:564a HP, Inc HP 125 Wired Keyboard\nBus 001 Device 004: ID 03f0:584a HP, Inc HP 125 USB Optical Mouse\nBus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub\n",
+        "recovery_action": "reset_usb"
+      },
+      "ola_daemon": {
+        "status": "PASS",
+        "message": "OLA daemon running (PID: 1970)",
+        "pid": "1970",
+        "devices": "Device 1: Dummy Device\n  port 0, OUT Dummy Port, RDM supported\nDevice 2: ArtNet [10.32.44.140]\n  port 0, IN, priority 100, RDM supported\n  port 1, IN, priority 100, RDM supported\n  port 2, IN, priorit"
+      },
+      "dmx_loopback": {
+        "status": "FAIL",
+        "message": "Loopback failed: No DMX data received on UART RX",
+        "match_percentage": 0,
+        "mismatches": [],
+        "recovery_action": "restart_ola"
+      },
+      "timing_accuracy": {
+        "status": "PASS",
+        "message": "Timing OK: 202.7ms (drift: 2.7ms)",
+        "elapsed_ms": 202.66151428222656,
+        "drift_ms": 2.6615142822265625
+      },
+      "memory_usage": {
+        "status": "PASS",
+        "message": "Memory: 29.6MB",
+        "memory_mb": 29.5625
+      },
+      "cpu_temperature": {
+        "status": "PASS",
+        "message": "CPU temp: 39.9\u00b0C",
+        "temperature_c": 39.92
+      },
+      "disk_space": {
+        "status": "PASS",
+        "message": "Disk: 49078MB free / 59356MB total",
+        "free_mb": 49078.3125,
+        "total_mb": 59356.38671875
+      },
+      "log_rotation": {
+        "status": "PASS",
+        "message": "Log files OK"
+      },
+      "scheduler_process": {
+        "status": "WARN",
+        "message": "Scheduler not running (may be intentional)",
+        "recovery_action": "restart_scheduler"
+      }
+    },
+    "recovery_enabled": false
+  }
+]

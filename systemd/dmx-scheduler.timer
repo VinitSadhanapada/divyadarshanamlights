@@ -1,0 +1,39 @@
+[Unit]
+# DMX Light Control System - Systemd Timer
+# =========================================
+# This timer triggers the DMX scheduler service daily.
+# Use this if you prefer timer-based execution instead of
+# continuous scheduler operation.
+#
+# Install:
+#   sudo cp dmx-scheduler.timer /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable dmx-scheduler.timer
+#   sudo systemctl start dmx-scheduler.timer
+#
+# Note: For most use cases, running the service continuously
+# (dmx-scheduler.service) is preferred. Use this timer only
+# if you want the scheduler to start fresh daily.
+
+Description=Daily DMX Light Control Trigger
+Documentation=https://github.com/user/dmx-control
+
+[Timer]
+# Run at boot after 1 minute delay
+OnBootSec=1min
+
+# Run daily at 06:55 (5 minutes before typical trigger)
+# This gives the scheduler time to initialize before 07:00 trigger
+OnCalendar=*-*-* 06:55:00
+
+# Persist timer across reboots
+Persistent=true
+
+# Accuracy - aim for precise timing
+AccuracySec=1s
+
+# Randomize start within 0 seconds (no randomization)
+RandomizedDelaySec=0
+
+[Install]
+WantedBy=timers.target

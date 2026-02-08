@@ -1,0 +1,101 @@
+=== Health check at 2026-01-16_13-44-19 ===
+2026-01-16 13:44:19.273 | INFO     | ============================================================
+2026-01-16 13:44:19.274 | INFO     | Starting health check at 2026-01-16 13:44:19.272709
+2026-01-16 13:44:19.274 | INFO     | ============================================================
+2026-01-16 13:44:19.290 | INFO     | DS3231 RTC initialized on I2C bus 1, address 0x68
+2026-01-16 13:44:19.293 | INFO     |   rtc_sync: ✓ PASS - Drift: -0.293s
+2026-01-16 13:44:19.598 | INFO     |   rtc_read: ✓ PASS - Consecutive reads OK
+2026-01-16 13:44:19.616 | INFO     |   i2c_bus: ✓ PASS - I2C bus OK, DS3231 detected at 0x68
+2026-01-16 13:44:19.631 | INFO     |   usb_dmx: ✓ PASS - USB-DMX managed by OLA: Device 8: FT232R USB UART with serial number : B002J6A4
+2026-01-16 13:44:19.688 | INFO     |   ola_daemon: ✓ PASS - OLA daemon running (PID: 3490)
+2026-01-16 13:44:19.709 | INFO     | UART opened: /dev/serial0 @ 250000 baud
+2026-01-16 13:44:19.710 | INFO     | Started DMX reception
+2026-01-16 13:44:19.767 | INFO     | OLA initialized for universe 1
+2026-01-16 13:44:20.274 | INFO     | Stopped DMX reception
+2026-01-16 13:44:20.274 | INFO     | UART closed
+2026-01-16 13:44:20.275 | INFO     |   dmx_loopback: ✗ FAIL - Loopback failed: DMX data received but not enough channels to check RGB
+2026-01-16 13:44:20.578 | INFO     |   timing_accuracy: ✓ PASS - Timing OK: 203.2ms (drift: 3.2ms)
+2026-01-16 13:44:20.579 | INFO     |   memory_usage: ✓ PASS - Memory: 29.7MB
+2026-01-16 13:44:20.580 | INFO     |   cpu_temperature: ✓ PASS - CPU temp: 49.7°C
+2026-01-16 13:44:20.580 | INFO     |   disk_space: ✓ PASS - Disk: 49130MB free / 59356MB total
+2026-01-16 13:44:20.581 | INFO     |   log_rotation: ✓ PASS - Log files OK
+2026-01-16 13:44:20.639 | INFO     |   scheduler_process: ✗ FAIL - Scheduler not running (may be intentional)
+2026-01-16 13:44:20.648 | INFO     | Report saved to /home/pi/dmx/logs/health/health_2026-01-16.json
+2026-01-16 13:44:20.648 | INFO     | ============================================================
+2026-01-16 13:44:20.648 | INFO     | Health check complete: FAIL
+2026-01-16 13:44:20.648 | INFO     | ============================================================
+{
+  "timestamp": "2026-01-16T13:44:19.272709",
+  "overall_status": "FAIL",
+  "checks": {
+    "rtc_sync": {
+      "status": "PASS",
+      "message": "Drift: -0.293s",
+      "drift_seconds": -0.293272,
+      "rtc_available": true
+    },
+    "rtc_read": {
+      "status": "PASS",
+      "message": "Consecutive reads OK",
+      "readings": [
+        "2026-01-16T13:44:19",
+        "2026-01-16T13:44:19",
+        "2026-01-16T13:44:19"
+      ]
+    },
+    "i2c_bus": {
+      "status": "PASS",
+      "message": "I2C bus OK, DS3231 detected at 0x68"
+    },
+    "usb_dmx": {
+      "status": "PASS",
+      "message": "USB-DMX managed by OLA: Device 8: FT232R USB UART with serial number : B002J6A4",
+      "ola_managed": true
+    },
+    "ola_daemon": {
+      "status": "PASS",
+      "message": "OLA daemon running (PID: 3490)",
+      "pid": "3490",
+      "devices": "Device 1: Dummy Device\n  port 0, OUT Dummy Port, RDM supported\nDevice 2: ArtNet [172.20.10.4]\n  port 0, IN, priority 100, RDM supported\n  port 1, IN, priority 100, RDM supported\n  port 2, IN, priority"
+    },
+    "dmx_loopback": {
+      "status": "FAIL",
+      "message": "Loopback failed: DMX data received but not enough channels to check RGB",
+      "match_percentage": 0,
+      "mismatches": [],
+      "recovery_action": "restart_ola"
+    },
+    "timing_accuracy": {
+      "status": "PASS",
+      "message": "Timing OK: 203.2ms (drift: 3.2ms)",
+      "elapsed_ms": 203.17363739013672,
+      "drift_ms": 3.1736373901367188
+    },
+    "memory_usage": {
+      "status": "PASS",
+      "message": "Memory: 29.7MB",
+      "memory_mb": 29.7109375
+    },
+    "cpu_temperature": {
+      "status": "PASS",
+      "message": "CPU temp: 49.7\u00b0C",
+      "temperature_c": 49.66
+    },
+    "disk_space": {
+      "status": "PASS",
+      "message": "Disk: 49130MB free / 59356MB total",
+      "free_mb": 49130.48046875,
+      "total_mb": 59356.38671875
+    },
+    "log_rotation": {
+      "status": "PASS",
+      "message": "Log files OK"
+    },
+    "scheduler_process": {
+      "status": "WARN",
+      "message": "Scheduler not running (may be intentional)",
+      "recovery_action": "restart_scheduler"
+    }
+  },
+  "recovery_enabled": false
+}

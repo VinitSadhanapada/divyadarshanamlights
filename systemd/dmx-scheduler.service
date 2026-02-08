@@ -1,0 +1,54 @@
+[Unit]
+# DMX Light Control System - Systemd Service
+# ============================================
+# This service runs the DMX scheduler for automated light control.
+#
+# Install:
+#   sudo cp dmx-scheduler.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable dmx-scheduler.service
+#   sudo systemctl start dmx-scheduler.service
+
+Description=DMX Light Control Scheduler
+Documentation=https://github.com/user/dmx-control
+After=network.target olad.service
+Wants=olad.service
+
+[Service]
+# Service type - simple foreground process
+Type=simple
+
+# User to run as (change as needed)
+User=pi
+Group=pi
+
+# Working directory
+WorkingDirectory=/home/pi/dmx
+
+# Command to run
+ExecStart=/usr/bin/python3 -m src.main
+
+# Restart policy
+Restart=on-failure
+RestartSec=10
+
+# Environment variables
+Environment=PYTHONUNBUFFERED=1
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=dmx-scheduler
+
+# Resource limits
+Nice=0
+CPUSchedulingPolicy=other
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/log
+
+[Install]
+WantedBy=multi-user.target

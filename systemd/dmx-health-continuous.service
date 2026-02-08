@@ -1,0 +1,14 @@
+[Unit]
+Description=Continuous DMX Health Check (8-day test)
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/dmx
+ExecStart=/bin/bash /home/pi/dmx/run_health_check_continuous.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
