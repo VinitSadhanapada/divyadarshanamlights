@@ -1,0 +1,16 @@
+[Unit]
+Description=DMX Health Check Timer (Hourly)
+Requires=dmx-health.service
+
+[Timer]
+# Run every hour
+OnCalendar=hourly
+# Also run 5 minutes after boot
+OnBootSec=5min
+# Randomize start time within 5 minutes to avoid exact hour conflicts
+RandomizedDelaySec=300
+# Persist timer across reboots
+Persistent=true
+
+[Install]
+WantedBy=timers.target

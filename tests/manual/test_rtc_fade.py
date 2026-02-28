@@ -1,6 +1,8 @@
 import time
 from datetime import datetime
-from rtc import get_rtc_time
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+from dmx_scheduler import get_rtc_time
 from ola.ClientWrapper import ClientWrapper
 import array
 

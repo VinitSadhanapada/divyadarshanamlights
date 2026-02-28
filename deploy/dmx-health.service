@@ -1,0 +1,18 @@
+[Unit]
+Description=DMX System Health Check
+After=network.target olad.service
+
+[Service]
+Type=oneshot
+User=pi
+WorkingDirectory=/home/pi/dmx
+# Use Python from virtual environment
+ExecStart=/home/pi/dmx/venv/bin/python3 /home/pi/dmx/scripts/health_check.py --recover
+StandardOutput=append:/home/pi/dmx/logs/health/service.log
+StandardError=append:/home/pi/dmx/logs/health/service.log
+
+# Restart handling
+Restart=no
+
+# Environment
+Environment=PYTHONUNBUFFERED=1
